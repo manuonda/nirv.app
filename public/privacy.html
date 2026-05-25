@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — FacturaScan · nirv.app</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #04080F;
+      --orange: #EF9F27;
+      --white:  #FFFFFF;
+      --lblue:  #B5D4F4;
+      --surface:#0A1220;
+      --mono:   'Courier New', Courier, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 32px;
+      background: rgba(4,8,15,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(239,159,39,.08);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-text {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -.02em;
+    }
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.5);
+      text-decoration: none;
+      font-family: var(--mono);
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--orange); }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+      width: 100%;
+    }
+
+    /* breadcrumb */
+    .breadcrumb {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .18em;
+      color: rgba(239,159,39,.5);
+      margin-bottom: 32px;
+    }
+    .breadcrumb span { color: rgba(239,159,39,.25); margin: 0 6px; }
+
+    /* page header */
+    .page-header { margin-bottom: 48px; }
+
+    .page-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .2em;
+      color: var(--orange);
+      background: rgba(239,159,39,.08);
+      border: 1px solid rgba(239,159,39,.2);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .page-updated {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: rgba(181,212,244,.4);
+      letter-spacing: .08em;
+    }
+
+    /* divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(239,159,39,.2), transparent);
+      margin: 48px 0;
+    }
+
+    /* sections */
+    .doc-section { margin-bottom: 40px; }
+
+    .doc-section-label {
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .2em;
+      color: var(--orange);
+      opacity: .7;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .doc-section h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .doc-section p {
+      font-size: .95rem;
+      color: rgba(181,212,244,.75);
+      margin-bottom: 12px;
+    }
+
+    .doc-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-section ul li {
+      font-size: .95rem;
+      color: rgba(181,212,244,.75);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .doc-section ul li::before {
+      content: '›';
+      color: var(--orange);
+      font-family: var(--mono);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .doc-section a {
+      color: var(--lblue);
+      text-decoration: none;
+    }
+    .doc-section a:hover { color: var(--orange); }
+
+    /* info box */
+    .info-box {
+      background: var(--surface);
+      border: 1px solid rgba(239,159,39,.15);
+      border-left: 3px solid var(--orange);
+      border-radius: 0 6px 6px 0;
+      padding: 16px 20px;
+      margin-top: 40px;
+    }
+    .info-box p {
+      font-family: var(--mono);
+      font-size: .82rem;
+      color: rgba(181,212,244,.6);
+      margin: 0;
+    }
+    .info-box strong { color: var(--orange); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(239,159,39,.1);
+      padding: 28px 32px;
+    }
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-left { display: flex; align-items: center; gap: 12px; }
+    .footer-logo { display: flex; align-items: center; gap: 8px; }
+    .footer-logo-text { font-size: .95rem; font-weight: 900; }
+    .footer-copy { font-size: .75rem; color: rgba(255,255,255,.25); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a {
+      font-size: .82rem;
+      color: rgba(255,255,255,.35);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-tagline {
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: rgba(239,159,39,.25);
+      letter-spacing: .12em;
+      width: 100%;
+      text-align: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="18,1.5 32.1,9.75 32.1,26.25 18,34.5 3.9,26.25 3.9,9.75"
+                 fill="#BA7517" fill-opacity="0.07"/>
+        <polygon points="18,1.5 32.1,9.75 32.1,26.25 18,34.5 3.9,26.25 3.9,9.75"
+                 fill="none" stroke="#EF9F27" stroke-width="1"/>
+        <circle cx="18"   cy="1.5"   r="2.2" fill="#EF9F27" opacity="1"/>
+        <circle cx="32.1" cy="9.75"  r="2.2" fill="#EF9F27" opacity="0.4"/>
+        <circle cx="32.1" cy="26.25" r="2.2" fill="#EF9F27" opacity="0.4"/>
+        <circle cx="18"   cy="34.5"  r="2.2" fill="#EF9F27" opacity="1"/>
+        <circle cx="3.9"  cy="26.25" r="2.2" fill="#EF9F27" opacity="0.4"/>
+        <circle cx="3.9"  cy="9.75"  r="2.2" fill="#EF9F27" opacity="0.4"/>
+        <text x="18" y="19" text-anchor="middle" dominant-baseline="central"
+              fill="white" font-family="system-ui,sans-serif" font-weight="700" font-size="9.5">nirv</text>
+      </svg>
+      <span class="nav-logo-text">nirv</span>
+    </a>
+    <a href="/" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      volver al inicio
+    </a>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <p class="breadcrumb">nirv.app <span>›</span> FacturaScan <span>›</span> PRIVACIDAD</p>
+
+    <div class="page-header">
+      <span class="page-tag">// LEGAL DOC</span>
+      <h1 class="page-title">Política de Privacidad<br>FacturaScan</h1>
+      <p class="page-updated">Última actualización: mayo 2026</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="doc-section">
+      <p class="doc-section-label">// 01</p>
+      <h2>Sobre este servicio</h2>
+      <p>
+        FacturaScan es un servicio de <strong style="color:var(--white)">NirvApp (nirv.app)</strong>
+        que permite procesar facturas y comprobantes mediante WhatsApp. Al usar el servicio,
+        aceptás las prácticas de privacidad descritas en este documento.
+      </p>
+    </div>
+
+    <div class="doc-section">
+      <p class="doc-section-label">// 02</p>
+      <h2>Datos que recolectamos</h2>
+      <ul>
+        <li>Número de teléfono de WhatsApp</li>
+        <li>Imágenes y archivos PDF enviados por el usuario</li>
+        <li>Texto extraído de los comprobantes procesados</li>
+      </ul>
+    </div>
+
+    <div class="doc-section">
+      <p class="doc-section-label">// 03</p>
+      <h2>Cómo usamos los datos</h2>
+      <p>
+        Los archivos enviados se procesan únicamente para extraer la información del comprobante
+        y devolver una respuesta al usuario. <strong style="color:var(--white)">No almacenamos
+        imágenes de forma permanente.</strong>
+      </p>
+    </div>
+
+    <div class="doc-section">
+      <p class="doc-section-label">// 04</p>
+      <h2>Terceros</h2>
+      <p>
+        El procesamiento de imágenes puede involucrar servicios de OCR de terceros.
+        Los datos <strong style="color:var(--white)">no se venden ni se comparten</strong>
+        con fines publicitarios.
+      </p>
+    </div>
+
+    <div class="doc-section">
+      <p class="doc-section-label">// 05</p>
+      <h2>Eliminación de datos</h2>
+      <p>
+        Para solicitar la eliminación de tus datos escribí a:
+        <a href="mailto:nirvander.app@gmail.com">nirvander.app@gmail.com</a>
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="info-box">
+      <p>
+        <strong>Contacto</strong><br>
+        NirvApp — San Salvador de Jujuy, Argentina<br>
+        <a href="mailto:nirvander.app@gmail.com" style="color:var(--lblue); text-decoration:none">
+          nirvander.app@gmail.com
+        </a>
+      </p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <polygon points="14,1 25.4,7.5 25.4,20.5 14,27 2.6,20.5 2.6,7.5"
+                     fill="#BA7517" fill-opacity="0.07"/>
+            <polygon points="14,1 25.4,7.5 25.4,20.5 14,27 2.6,20.5 2.6,7.5"
+                     fill="none" stroke="#EF9F27" stroke-width="1"/>
+            <circle cx="14"   cy="1"    r="1.8" fill="#EF9F27" opacity="1"/>
+            <circle cx="25.4" cy="7.5"  r="1.8" fill="#EF9F27" opacity="0.4"/>
+            <circle cx="25.4" cy="20.5" r="1.8" fill="#EF9F27" opacity="0.4"/>
+            <circle cx="14"   cy="27"   r="1.8" fill="#EF9F27" opacity="1"/>
+            <circle cx="2.6"  cy="20.5" r="1.8" fill="#EF9F27" opacity="0.4"/>
+            <circle cx="2.6"  cy="7.5"  r="1.8" fill="#EF9F27" opacity="0.4"/>
+          </svg>
+          <span class="footer-logo-text">nirv</span>
+        </div>
+        <span class="footer-copy">© 2026 nirv.app</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/terms">Términos</a></li>
+      </ul>
+      <p class="footer-tagline">sistemas a medida // the future is now</p>
+    </div>
+  </footer>
+
+</body>
+</html>
